@@ -70,30 +70,13 @@ export abstract class Camisa {
     }
 
     public visualizar(): void {
-
-        let categoria: string = "";
-
-        switch (this._categoria) {
-            case 1:
-                categoria = "Eletrônico";
-                break;
-            case 2:
-                categoria = "Vestuário";
-                break;
-            case 3:
-                categoria = "Casa";
-                break;
-        }
-
         console.log("\n\n*****************************************************");
         console.log("Dados do Produto:");
         console.log("*****************************************************");
         console.log("ID: " + this._id);
         console.log("Nome: " + this._nome);
-        console.log("Categoria: " + categoria);
         console.log("Preço: R$" + this._preco.toFixed(2));
         console.log("Quantidade: " + this._quantidade);
-
     }
 
 }
