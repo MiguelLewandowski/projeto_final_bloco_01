@@ -2,11 +2,12 @@ import readlinesync = require("readline-sync");
 import { Camisa } from "./src/model/Camisa";
 import { CamisetaFutebol } from "./src/model/CamisetaFutebol";
 import { RegataBasquete } from "./src/model/RegataBasquete";
+import { CamisaController } from "./src/controller/CamisaController";
 
 export function main() {
 
     let opcao: number;
-    let camisas: Camisa[] = [];
+    let camisaController = new CamisaController();
 
     while (true) {
 
@@ -64,29 +65,19 @@ export function main() {
                     let time = readlinesync.question("");
 
                     let camiseta = new CamisetaFutebol(id, nome, preco, quantidade, time, tamanho);
-                    camisas.push(camiseta);
-                    console.log("\nCamiseta de Futebol criada!");
+                    camisaController.cadastrar(camiseta);
                 } else {
                     console.log("\nDigite o jogador: ");
                     let jogador = readlinesync.question("");
 
                     let regata = new RegataBasquete(id, nome, preco, quantidade, jogador, tamanho);
-                    camisas.push(regata);
-                    console.log("\nRegata de Basquete criada!");
+                    camisaController.cadastrar(regata);
                 }
 
                 break;
             case 2:
                 console.log("\n\nListar Camisetas\n\n");
-
-                if (camisas.length === 0) {
-                    console.log("Não há camisetas!");
-                } else {
-                    camisas.forEach(camisa => {
-                        camisa.visualizar();
-                    });
-                }
-
+                camisaController.listarTodos();
                 break;
             case 3:
                 console.log("\n\nExcluir Camiseta\n\n");
@@ -94,15 +85,7 @@ export function main() {
                 console.log("Digite o ID da camiseta: ");
                 let idExcluir = readlinesync.questionInt("");
 
-                let index = camisas.findIndex(c => c.id === idExcluir);
-
-                if (index !== -1) {
-                    camisas.splice(index, 1);
-                    console.log("\nCamiseta excluída!");
-                } else {
-                    console.log("\nCamiseta não encontrada!");
-                }
-
+                camisaController.deletar(idExcluir);
                 break;
             case 4:
                 console.log("\n\nAtualizar Camiseta\n\n");
@@ -110,19 +93,19 @@ export function main() {
                 console.log("Digite o ID da camiseta: ");
                 let idAtualizar = readlinesync.questionInt("");
 
-                let camisaAtualizar = camisas.find(c => c.id === idAtualizar);
+                let camisaEncontrada = camisaController.buscarNoArray(idAtualizar);
 
-                if (camisaAtualizar) {
+                if (camisaEncontrada) {
                     console.log("\nDigite o novo nome: ");
-                    camisaAtualizar.nome = readlinesync.question("");
+                    camisaEncontrada.nome = readlinesync.question("");
 
                     console.log("\nDigite o novo preço: ");
-                    camisaAtualizar.preco = readlinesync.questionFloat("");
+                    camisaEncontrada.preco = readlinesync.questionFloat("");
 
                     console.log("\nDigite a nova quantidade: ");
-                    camisaAtualizar.quantidade = readlinesync.questionInt("");
+                    camisaEncontrada.quantidade = readlinesync.questionInt("");
 
-                    console.log("\nCamiseta atualizada!");
+                    camisaController.atualizar(camisaEncontrada);
                 } else {
                     console.log("\nCamiseta não encontrada!");
                 }
@@ -134,14 +117,7 @@ export function main() {
                 console.log("Digite o ID da camiseta: ");
                 let idProcurar = readlinesync.questionInt("");
 
-                let camisaEncontrada = camisas.find(c => c.id === idProcurar);
-
-                if (camisaEncontrada) {
-                    camisaEncontrada.visualizar();
-                } else {
-                    console.log("\nCamiseta não encontrada!");
-                }
-
+                camisaController.procurarPorId(idProcurar);
                 break;
             default:
                 console.log("\nOpção Inválida!\n");
